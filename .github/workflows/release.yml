@@ -46,10 +46,10 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install Task and the Wails CLI
-        run: |
-          go install github.com/go-task/task/v3/cmd/task@latest
-          go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0-alpha2.117
+      # bash fails the step on a failed go install; pwsh carries on to the next line.
+      - name: Install the Wails CLI
+        shell: bash
+        run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0-alpha2.117
 
       - name: Install frontend dependencies
         working-directory: bdo-viewer/frontend
@@ -67,7 +67,8 @@ jobs:
 
       - name: Build
         working-directory: bdo-viewer
-        run: task build VERSION=${{ steps.ver.outputs.version }}
+        # wails3's embedded Task runner, so the runner version is pinned with the Wails CLI.
+        run: wails3 task build VERSION=${{ steps.ver.outputs.version }}
 
       - name: Stage release assets + checksums
         working-directory: bdo-viewer
