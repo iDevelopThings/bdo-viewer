@@ -2248,10 +2248,19 @@ export interface Territory {
     "armorItemId"?: models$0.EntityRef<Item> | null;
 
     /**
-     * ExtraKey is an optional per-territory key present only on Serendia (114)
-     * and Mediah (312); not a region/node/loc id — meaning not yet identified.
+     * ExtraKey is the first territory supply group key, when present.
      */
     "extraKey"?: number;
+
+    /**
+     * SupplyKeys lists the territory supply group keys.
+     */
+    "supplyKeys"?: number[] | null;
+
+    /**
+     * UnknownTail is the unclassified scalar preceding the primary flag.
+     */
+    "unknownTail"?: number;
 }
 
 /**
